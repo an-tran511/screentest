@@ -1,0 +1,84 @@
+/* ActivitiesTab.module.css */
+
+.wrap { display: flex; flex-direction: column; height: 100%; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--gray-5); flex-shrink: 0;
+}
+.heading { font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--gray-12); }
+
+/* ── Activity list ── */
+.list { flex: 1; overflow-y: auto; }
+
+.item {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: 10px var(--space-4); border-bottom: 1px solid var(--gray-5);
+  transition: background var(--duration-fast) ease;
+}
+.item:last-child { border-bottom: none; }
+.item:hover { background: var(--sand-2); }
+
+.item--overdue { background: var(--red-2); border-left: 3px solid var(--red-9); padding-left: calc(var(--space-4) - 3px); }
+.item--done { opacity: 0.55; }
+
+/* ── Type icon ── */
+.typeIcon {
+  width: 28px; height: 28px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; margin-top: 1px;
+}
+.typeIcon--call    { background: var(--blue-3);  }
+.typeIcon--meeting { background: var(--violet-3);}
+.typeIcon--email   { background: var(--teal-3);  }
+.typeIcon--task    { background: var(--amber-3); }
+
+/* ── Body ── */
+.itemBody { flex: 1; min-width: 0; }
+
+.itemTitle {
+  font-size: var(--fs-body); font-weight: var(--fw-medium);
+  color: var(--gray-12); margin-bottom: 2px;
+}
+
+.itemMeta {
+  display: flex; align-items: center; gap: 5px;
+  font-size: var(--fs-xs); color: var(--gray-8);
+}
+.dot { color: var(--gray-6); }
+
+.typeLabel {
+  font-size: 9px; font-weight: var(--fw-bold);
+  padding: 1px 5px; border-radius: var(--r-full);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.typeLabel--call    { background: var(--blue-3);   color: var(--blue-11);   }
+.typeLabel--meeting { background: var(--violet-3); color: var(--violet-11); }
+.typeLabel--email   { background: var(--teal-3);   color: var(--teal-11);   }
+.typeLabel--task    { background: var(--amber-3);  color: var(--amber-11);  }
+
+.itemNotes {
+  font-size: var(--fs-sm); color: var(--gray-9);
+  margin-top: 3px; line-height: var(--lh-relaxed);
+}
+
+/* ── Right ── */
+.itemRight { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+
+.statusBadge {
+  font-size: 9px; font-family: var(--ff-mono); font-weight: var(--fw-semibold);
+  padding: 2px 6px; border-radius: var(--r-full);
+  text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+}
+.statusBadge--upcoming { background: var(--blue-3);  color: var(--blue-11);  }
+.statusBadge--overdue  { background: var(--red-9);   color: white;            }
+.statusBadge--done     { background: var(--gray-3);  color: var(--gray-9);   }
+
+.empty {
+  padding: 40px; text-align: center;
+  color: var(--gray-7); font-size: var(--fs-sm);
+}
+
+/* ── Form ── */
+.form { display: flex; flex-direction: column; gap: var(--space-3); }
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); }

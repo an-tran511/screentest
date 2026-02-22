@@ -1,0 +1,146 @@
+/* OverviewTab.module.css */
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── KPI row ── */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--gray-5);
+  border: 1px solid var(--gray-5);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.kpi {
+  background: var(--gray-1);
+  padding: 12px var(--space-4);
+}
+
+.kpiLabel {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gray-8);
+  margin-bottom: 4px;
+}
+
+.kpiValue {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-12);
+  font-family: var(--ff-mono);
+  letter-spacing: -0.02em;
+}
+
+/* ── 2-col layout ── */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ── Mini table (shared across overview tables) ── */
+.miniTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.miniTable th {
+  padding: 0 12px;
+  height: 24px;
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-8);
+  background: var(--sand-2);
+  border-bottom: 1px solid var(--gray-5);
+}
+
+.miniTr {
+  border-bottom: 1px solid var(--gray-5);
+  transition: background var(--duration-fast) ease;
+}
+.miniTr:last-child { border-bottom: none; }
+.miniTr:hover { background: var(--sand-2); }
+
+.miniTd {
+  padding: 0 12px;
+  height: 30px;
+  vertical-align: middle;
+  color: var(--gray-11);
+}
+
+.r { text-align: right; }
+.mono { font-family: var(--ff-mono); font-size: var(--fs-sm); color: var(--gray-9); }
+.muted { color: var(--gray-8); font-size: var(--fs-xs); }
+.empty { padding: 16px 12px; text-align: center; color: var(--gray-7); font-size: var(--fs-sm); }
+
+/* ── Activity list ── */
+.activityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray-5);
+  transition: background var(--duration-fast) ease;
+}
+.activityItem:last-child { border-bottom: none; }
+.activityItem:hover { background: var(--sand-2); }
+
+.activityOverdue { background: var(--red-2) !important; }
+
+.activityIcon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+.activityBody { flex: 1; min-width: 0; }
+
+.activityTitle {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--gray-12);
+}
+
+.activityMeta {
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+  margin-top: 1px;
+}
+
+.overdueTag {
+  font-size: 9px;
+  font-weight: var(--fw-bold);
+  padding: 2px 5px;
+  border-radius: var(--r-full);
+  background: var(--red-3);
+  color: var(--red-11);
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Cylinder status chips ── */
+.cylStatus {
+  font-size: var(--fs-xs);
+  font-family: var(--ff-mono);
+  font-weight: var(--fw-medium);
+  padding: 1px 6px;
+  border-radius: var(--r-full);
+  text-transform: capitalize;
+}
+.cylStatus--active   { background: var(--blue-3);   color: var(--blue-11); }
+.cylStatus--in-use   { background: var(--green-3);  color: var(--green-11); }
+.cylStatus--archived { background: var(--gray-3);   color: var(--gray-9); }

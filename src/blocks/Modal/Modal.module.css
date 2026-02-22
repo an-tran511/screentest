@@ -1,0 +1,121 @@
+/* Modal.module.css */
+
+/* ── Backdrop ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.40);
+  backdrop-filter: blur(2px);
+  animation: fadeIn 120ms ease;
+}
+
+/* ── Wrapper — centers the dialog ── */
+.wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 201;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none; /* let backdrop clicks pass through */
+}
+
+/* ── Dialog ── */
+.dialog {
+  pointer-events: all;
+  background: var(--gray-1);
+  border: 1px solid var(--gray-5);
+  border-radius: var(--r-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 48px);
+  animation: slideUp 160ms var(--ease-out);
+  width: 100%;
+}
+
+/* Size variants */
+.dialog--sm { max-width: 420px; }
+.dialog--md { max-width: 580px; }
+.dialog--lg { max-width: 760px; }
+.dialog--xl { max-width: 960px; }
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--gray-5);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-12);
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: var(--fs-sm);
+  color: var(--gray-8);
+  margin: 2px 0 0;
+}
+
+.closeBtn {
+  width: var(--h-xs);
+  height: var(--h-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--gray-8);
+  font-size: 11px;
+  font-family: var(--ff-sans);
+  flex-shrink: 0;
+  transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.closeBtn:hover {
+  background: var(--gray-3);
+  color: var(--gray-12);
+}
+
+/* ── Body ── */
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--gray-5);
+  background: var(--sand-2);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  flex-shrink: 0;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}

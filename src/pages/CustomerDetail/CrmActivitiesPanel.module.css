@@ -1,0 +1,240 @@
+/* CrmActivitiesPanel.module.css */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Action bar ── */
+.actionBar {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--gray-5);
+  background: var(--gray-1);
+  flex-shrink: 0;
+}
+
+/* ── Feed ── */
+.feed {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty {
+  padding: 24px 14px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--gray-7);
+  line-height: var(--lh-relaxed);
+}
+
+/* ── Activity item ── */
+.item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--gray-5);
+  transition: background var(--duration-fast) ease;
+}
+.item:last-child { border-bottom: none; }
+.item:hover { background: var(--sand-2); }
+
+.item--overdue {
+  background: var(--red-2);
+  border-left: 2px solid var(--red-9);
+  padding-left: 8px;
+}
+.item--done { opacity: 0.5; }
+
+/* ── Type chip ── */
+.typeChip {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.typeChip--call    { background: var(--blue-3);   }
+.typeChip--meeting { background: var(--violet-3); }
+.typeChip--email   { background: var(--teal-3);   }
+.typeChip--task    { background: var(--amber-3);  }
+
+/* ── Body ── */
+.itemBody { flex: 1; min-width: 0; }
+
+.itemTitle {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--gray-12);
+  line-height: var(--lh-tight);
+  word-break: break-word;
+}
+
+.itemTitleLink {
+  cursor: pointer;
+  color: var(--blue-11);
+}
+.itemTitleLink:hover { text-decoration: underline; }
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.typePill {
+  font-size: 9px;
+  font-weight: var(--fw-bold);
+  padding: 1px 5px;
+  border-radius: var(--r-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.typePill--call    { background: var(--blue-3);   color: var(--blue-11);   }
+.typePill--meeting { background: var(--violet-3); color: var(--violet-11); }
+.typePill--email   { background: var(--teal-3);   color: var(--teal-11);   }
+.typePill--task    { background: var(--amber-3);  color: var(--amber-11);  }
+
+.emailTo {
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemNotes {
+  font-size: var(--fs-xs);
+  color: var(--gray-9);
+  margin-top: 3px;
+  line-height: var(--lh-relaxed);
+}
+
+.emailSnippet {
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+  margin-top: 3px;
+  line-height: var(--lh-relaxed);
+  font-style: italic;
+  cursor: pointer;
+}
+.emailSnippet:hover { color: var(--blue-11); }
+
+/* ── Right: status dot + done btn ── */
+.itemRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.statusDot--upcoming { background: var(--blue-9); }
+.statusDot--overdue  { background: var(--red-9);  }
+.statusDot--done     { background: var(--gray-6); }
+
+.doneBtn {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--gray-5);
+  background: transparent;
+  color: var(--gray-8);
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) ease;
+}
+.doneBtn:hover {
+  background: var(--green-3);
+  border-color: var(--green-7);
+  color: var(--green-11);
+}
+
+/* ── Email detail view ── */
+.emailDetail {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emailDetailBack {
+  font-size: var(--fs-sm);
+  color: var(--blue-11);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--ff-sans);
+  text-align: left;
+  margin-bottom: 4px;
+}
+.emailDetailBack:hover { text-decoration: underline; }
+
+.emailDetailSubject {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-12);
+  line-height: var(--lh-tight);
+}
+
+.emailDetailMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+  flex-wrap: wrap;
+}
+.emailDetailDot { color: var(--gray-5); }
+
+.emailDetailBody {
+  font-size: var(--fs-sm);
+  color: var(--gray-11);
+  line-height: var(--lh-relaxed);
+  border-top: 1px solid var(--gray-5);
+  padding-top: 10px;
+}
+.emailDetailBody p { margin: 0 0 6px; }
+
+/* ── Shared form styles ── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+.emailNote {
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+  font-style: italic;
+}

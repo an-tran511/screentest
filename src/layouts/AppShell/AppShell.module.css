@@ -1,0 +1,7 @@
+/* AppShell.module.css */
+
+.appShell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}

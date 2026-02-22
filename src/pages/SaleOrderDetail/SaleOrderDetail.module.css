@@ -1,0 +1,151 @@
+/* SaleOrderDetail.module.css */
+
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.contentStack {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Record Hero ── */
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--gray-1);
+  border-bottom: 1px solid var(--gray-5);
+  padding: 12px var(--space-4);
+  flex-shrink: 0;
+}
+
+.heroTop {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: 12px;
+}
+
+.heroLeft { flex: 1; }
+
+.heroId {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.orderId {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-hero);   /* 22px */
+  font-weight: var(--fw-semibold);
+  color: var(--gray-12);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+}
+
+.heroMeta strong {
+  color: var(--gray-11);
+  font-weight: var(--fw-medium);
+}
+
+.heroActions {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* ── Info grid ── */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.infoCell {
+  padding: 10px var(--space-4);
+  border-right: 1px solid var(--gray-5);
+  border-bottom: 1px solid var(--gray-5);
+}
+
+.infoCell:nth-child(3n)      { border-right: none; }
+.infoCell:nth-last-child(-n+3) { border-bottom: none; }
+
+.infoCellLabel {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-8);
+  margin-bottom: 3px;
+}
+
+.infoCellValue {
+  font-size: var(--fs-body);
+  color: var(--gray-12);
+  font-weight: var(--fw-medium);
+}
+
+.infoCellValue.muted {
+  color: var(--gray-11);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+}
+
+.infoCellValue.link {
+  color: var(--blue-11);
+  cursor: pointer;
+}
+
+/* ── Table cell styles ── */
+.mono {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);
+  color: var(--gray-9);
+}
+
+.strong {
+  font-weight: var(--fw-medium);
+  color: var(--gray-12);
+}
+
+.muted {
+  font-size: var(--fs-xs);
+  color: var(--gray-8);
+}
+
+.discLabel {
+  font-size: var(--fs-sm);
+  font-family: var(--ff-mono);
+  color: var(--amber-11);
+}
+
+.productName {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--gray-12);
+}
+
+.productSku {
+  font-size: var(--fs-xs);
+  font-family: var(--ff-mono);
+  color: var(--gray-8);
+}
+
+/* ── Notes ── */
+.noteText {
+  font-size: var(--fs-body);
+  color: var(--gray-11);
+  line-height: var(--lh-relaxed);
+}

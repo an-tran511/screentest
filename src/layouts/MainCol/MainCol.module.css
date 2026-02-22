@@ -1,0 +1,17 @@
+/* MainCol.module.css */
+
+.mainCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  margin-left: var(--w-rail);
+  margin-right: var(--w-context);
+  transition: margin-right 200ms ease;
+}
+
+.mainColNoContext {
+  margin-right: 0;
+}

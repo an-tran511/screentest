@@ -1,0 +1,38 @@
+/* DealsTab.module.css */
+
+.wrap { display: flex; flex-direction: column; height: 100%; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--gray-5);
+  flex-shrink: 0;
+}
+
+.heading { font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--gray-12); }
+.sub { font-size: var(--fs-sm); color: var(--gray-8); margin-left: var(--space-2); }
+
+.tableWrap { flex: 1; overflow-y: auto; }
+
+.table { width: 100%; border-collapse: collapse; }
+
+.th {
+  position: sticky; top: 0; z-index: 1;
+  padding: 0 12px; height: 26px;
+  text-align: left; font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gray-8); background: var(--sand-2); border-bottom: 1px solid var(--gray-5);
+  white-space: nowrap;
+}
+
+.tr { border-bottom: 1px solid var(--gray-5); transition: background var(--duration-fast) ease; }
+.tr:last-child { border-bottom: none; }
+.tr:hover { background: var(--sand-2); }
+
+.td { padding: 0 12px; height: var(--h-row); vertical-align: middle; font-size: var(--fs-body); color: var(--gray-11); }
+.r { text-align: right; }
+.mono { font-family: var(--ff-mono); font-size: var(--fs-sm); }
+.muted { color: var(--gray-8); font-size: var(--fs-sm); }
+.strong { font-weight: var(--fw-medium); color: var(--gray-12); }
+.link { color: var(--blue-11); cursor: pointer; }
+.empty { padding: 32px; text-align: center; color: var(--gray-7); font-size: var(--fs-sm); }

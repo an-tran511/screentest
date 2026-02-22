@@ -1,0 +1,121 @@
+/* Field.module.css */
+
+/* ── Field wrapper ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.label {
+  font-size: var(--fs-xs);      /* 11px */
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gray-8);
+  line-height: 1;
+}
+
+.req {
+  color: var(--red-9);
+  margin-left: 2px;
+}
+
+/* ── Shared base — all field controls ─────────────────────────
+   Height: 30px (--h-input = --h-md).
+   Underline only — no border frame. Reduces visual cage effect
+   in dense grids. Hover/focus states preserve affordance.       */
+.fieldBase {
+  height: var(--h-input);       /* 30px */
+  padding: 0 3px;
+  font-size: var(--fs-body);    /* 13px */
+  font-family: var(--ff-sans);
+  color: var(--gray-12);
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--gray-5);
+  border-radius: 0;
+  outline: none;
+  width: 100%;
+  transition:
+    border-color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
+}
+
+.fieldBase::placeholder { color: var(--gray-7); }
+
+.fieldBase:hover {
+  border-bottom-color: var(--gray-8);
+  background: var(--gray-2);
+}
+
+.fieldBase:focus {
+  border-bottom-color: var(--blue-9);
+  background: var(--blue-2);
+}
+
+/* ── Input ── */
+.fieldInput {
+  appearance: none;
+  cursor: text;
+}
+
+/* ── Select ── */
+.fieldSelect {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239a9cad' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+}
+
+.fieldSelect:hover  { background-color: var(--gray-2); border-bottom-color: var(--gray-8); }
+.fieldSelect:focus  { background-color: var(--blue-2); border-bottom-color: var(--blue-9); }
+.fieldSelect option { background: var(--gray-1); color: var(--gray-12); }
+
+/* ── Textarea ── */
+.fieldTextarea {
+  height: auto;
+  min-height: 60px;
+  padding: 6px 3px;
+  resize: none;
+  line-height: var(--lh-relaxed);
+}
+
+/* ── CellInput — DataTable inline ─────────────────────────────
+   Lighter than FieldInput. No background on hover/focus.
+   24px height, 12px mono font for numbers and SKUs.           */
+.cellInput {
+  width: 100%;
+  height: var(--h-xs);          /* 22px */
+  padding: 0 3px;
+  font-size: var(--fs-sm);      /* 12px */
+  font-family: var(--ff-mono);
+  color: var(--gray-12);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  outline: none;
+  transition:
+    border-color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
+}
+
+.cellInput:hover { border-bottom-color: var(--gray-5); }
+
+.cellInput:focus {
+  border-bottom-color: var(--blue-8);
+  background: var(--blue-2);
+  border-radius: 2px;
+}
+
+.cellSelect {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 14px;
+  font-family: var(--ff-sans); /* text select, not mono */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath fill='%23aaa' d='M4 5L0 0h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+}

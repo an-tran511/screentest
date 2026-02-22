@@ -1,0 +1,111 @@
+/* DataTable.module.css */
+
+.wrapper {
+  overflow: hidden;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ── Header ── */
+.th {
+  padding: 0 10px;
+  height: 1.75rem;              /* 28px header row */
+  text-align: left;
+  font-size: var(--fs-xs);      /* 11px */
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-8);
+  border-bottom: 1px solid var(--gray-5);
+  background: var(--sand-2);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.th:first-child { padding-left: var(--space-4); }
+.th:last-child  { padding-right: var(--space-4); }
+
+/* ── Body rows ── */
+.tr {
+  border-bottom: 1px solid var(--gray-5);
+  transition: background var(--duration-fast) ease;
+}
+
+.tr:last-child { border-bottom: none; }
+.tr:hover { background: var(--sand-2); }
+
+.td {
+  padding: 0 10px;
+  height: var(--h-row);         /* 34px rows */
+  font-size: var(--fs-body);    /* 13px */
+  color: var(--gray-11);
+  vertical-align: middle;
+}
+
+.td:first-child { padding-left: var(--space-4); }
+.td:last-child  { padding-right: var(--space-4); }
+
+/* Alignment */
+.right { text-align: right; }
+
+/* ── Totals footer ── */
+.footer {
+  border-top: 1px solid var(--gray-5);
+  background: var(--sand-2);
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px var(--space-4);
+}
+
+.totalsTable {
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.totalsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-7);
+  padding: 3px 0;
+}
+
+.totalsLabel {
+  font-size: var(--fs-sm);
+  color: var(--gray-9);
+}
+
+.totalsValue {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-sm);      /* 12px — numbers are supporting data */
+  color: var(--gray-11);
+}
+
+.totalsRowGrand {
+  border-top: 1px solid var(--gray-5);
+  margin-top: var(--space-1);
+  padding-top: 7px;
+}
+
+.totalsRowGrand .totalsLabel {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-12);
+}
+
+.totalsRowGrand .totalsValue {
+  font-size: var(--fs-lg);      /* 14px — grand total gets one step up */
+  font-weight: var(--fw-semibold);
+  color: var(--blue-11);
+}

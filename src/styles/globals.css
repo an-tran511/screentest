@@ -1,0 +1,152 @@
+/* ═══════════════════════════════════════════════════════════
+   globals.css
+   
+   Purpose: Design tokens + reset + base typography.
+   Imported ONCE in src/index.tsx (or App.tsx).
+   Never import this in components — tokens are global CSS
+   custom properties and cascade automatically everywhere.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Radix Colors ── */
+@import "@radix-ui/colors/sand.css";
+@import "@radix-ui/colors/gray.css";
+@import "@radix-ui/colors/blue.css";
+@import "@radix-ui/colors/green.css";
+@import "@radix-ui/colors/amber.css";
+@import "@radix-ui/colors/red.css";
+@import "@radix-ui/colors/violet.css";
+@import "@radix-ui/colors/teal.css";
+@import "@radix-ui/colors/orange.css";
+@import "@radix-ui/colors/black-alpha.css";
+
+/* ── Design Tokens ── */
+:root {
+  /* ─ Typography ─────────────────────────────────────────
+     Fixed px, desktop-first ERP. 13px body is the industry
+     sweet spot for dense data UIs (Notion, Linear, Figma).
+     Numbers always use --fs-sm + Geist Mono — one step below
+     body signals "supporting data, not primary content".      */
+  --fs-xs:   11px;   /* labels, timestamps, badges            */
+  --fs-sm:   12px;   /* mono numbers, SKUs, secondary text    */
+  --fs-body: 13px;   /* body, inputs, buttons, nav items      */
+  --fs-lg:   14px;   /* card titles, topbar                   */
+  --fs-xl:   16px;   /* page headings                         */
+  --fs-hero: 22px;   /* order IDs, KPI display values         */
+
+  /* ─ Line heights ───────────────────────────────────── */
+  --lh-tight:   1.2;
+  --lh-normal:  1.35;
+  --lh-relaxed: 1.55;
+
+  /* ─ Font weights ───────────────────────────────────── */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ─ Font families ──────────────────────────────────── */
+  --ff-sans: "Geist", system-ui, sans-serif;
+  --ff-mono: "Geist Mono", monospace;
+
+  /* ─ Height scale — uniform +4px steps ─────────────────
+     Component-height tokens. Not derived from spacing grid.
+     User preference: 28px as universal control height.
+
+     xs  20px  icon-only actions, table cell buttons
+     sm  24px  compact text buttons, nav drawer items
+     md  28px  DEFAULT — all buttons + all inputs (user specified)
+     lg  32px  primary CTA (Confirm, Submit)
+     xl  36px  hero/touch actions (reserved)               */
+  --h-xs:  1.25rem;   /* 20px */
+  --h-sm:  1.5rem;    /* 24px */
+  --h-md:  1.75rem;   /* 28px — default control height */
+  --h-lg:  2rem;      /* 32px */
+  --h-xl:  2.25rem;   /* 36px */
+
+  /* Semantic aliases */
+  --h-input:  var(--h-md);   /* all Field controls = 28px     */
+  --h-topbar: 2.75rem;       /* 44px — PageHeader             */
+  --h-row:    2rem;          /* 32px — DataTable body rows    */
+
+  /* ─ Spacing — 4px base grid ────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* ─ Radii ───────────────────────────────────────────── */
+  --r-xs:   3px;
+  --r-sm:   4px;
+  --r-md:   6px;
+  --r-lg:   8px;
+  --r-full: 9999px;
+
+  /* ─ Structural widths ───────────────────────────────── */
+  --w-rail:    4rem;    /* 64px  — NavRail                    */
+  --w-drawer:  13rem;   /* 208px — NavDrawer                  */
+  --w-context: 19rem;   /* 304px — ContextPanel               */
+  --w-crm-sidebar: 12.5rem; /* 200px — CustomerDetail profile sidebar */
+
+  /* ─ Transitions ─────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:   120ms;
+  --duration-normal: 200ms;
+
+  /* ─ Shadows ─────────────────────────────────────────── */
+  --shadow-xs:  0 0 0 1px var(--gray-5), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:  0 0 0 1px var(--gray-5), 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-lg:  8px 0 32px -8px rgba(0,0,0,0.10), 2px 0 8px rgba(0,0,0,0.04);
+  --shadow-primary: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Base typography ────────────────────────────────────── */
+body {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  color: var(--gray-12);
+  background: var(--sand-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar           { width: 4px; height: 4px; }
+::-webkit-scrollbar-track     { background: transparent; }
+::-webkit-scrollbar-thumb     { background: var(--gray-5); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--gray-7); }
+
+/* ── Focus ring ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--blue-8);
+  outline-offset: 2px;
+}
+
+/* ── Utility: visually hidden (a11y) ────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}

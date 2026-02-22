@@ -1,0 +1,87 @@
+/* CreateCustomerModal.module.css */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--gray-5);
+}
+.section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.sectionTitle {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-8);
+}
+.sectionOpt {
+  font-weight: var(--fw-regular);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--gray-7);
+  font-size: var(--fs-xs);
+}
+
+/* ── Logo row ── */
+.logoRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.logoUpload {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--r-md);
+  border: 2px dashed var(--gray-6);
+  background: var(--gray-2);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+.logoUpload:hover {
+  border-color: var(--blue-7);
+  background: var(--blue-2);
+}
+
+.logoPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.logoPlaceholderIcon { font-size: 18px; color: var(--gray-7); }
+.logoPlaceholderText { font-size: 9px; font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-7); font-family: var(--ff-sans); }
+
+.logoPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logoFields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ── Grids ── */
+.grid1 { display: grid; grid-template-columns: 1fr; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3) var(--space-4); }

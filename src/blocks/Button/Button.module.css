@@ -1,0 +1,119 @@
+/* Button.module.css */
+
+/* ── Base ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+
+  /* md = 30px default */
+  height: var(--h-md);
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-body);    /* 13px */
+  font-weight: var(--fw-medium);
+  font-family: var(--ff-sans);
+  line-height: var(--lh-tight);
+
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition:
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--blue-8);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Size variants ──────────────────────────────────────────
+   Uniform +4px step: 22 → 26 → 30 → 34 → 38
+   Font scales with height for correct text-to-button ratio.    */
+
+.btn--xs {
+  height: var(--h-xs);    /* 22px */
+  padding: 0 5px;
+  font-size: var(--fs-xs);  /* 11px */
+  border-radius: var(--r-sm);
+  gap: 2px;
+}
+
+.btn--sm {
+  height: var(--h-sm);    /* 26px */
+  padding: 0 8px;
+  font-size: var(--fs-sm);  /* 12px */
+  border-radius: var(--r-sm);
+}
+
+/* .btn--md = base .btn (30px, 13px) — no overrides needed */
+
+.btn--lg {
+  height: var(--h-lg);    /* 34px */
+  padding: 0 16px;
+  font-size: var(--fs-lg);  /* 14px */
+}
+
+.btn--xl {
+  height: var(--h-xl);    /* 38px */
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+/* ── Style variants ── */
+
+.btn--default {
+  background: var(--gray-1);
+  color: var(--gray-12);
+  box-shadow: var(--shadow-xs);
+}
+.btn--default:hover {
+  background: var(--gray-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--gray-9);
+}
+.btn--ghost:hover {
+  background: var(--gray-3);
+  color: var(--gray-12);
+}
+
+.btn--primary {
+  background: var(--blue-9);
+  color: white;
+  box-shadow: var(--shadow-primary);
+}
+.btn--primary:hover {
+  background: var(--blue-10);
+}
+
+.btn--success {
+  background: var(--green-3);
+  color: var(--green-11);
+}
+.btn--success:hover {
+  background: var(--green-4);
+}
+
+.btn--danger {
+  background: var(--red-3);
+  color: var(--red-11);
+}
+.btn--danger:hover {
+  background: var(--red-4);
+}

@@ -1,0 +1,71 @@
+/* ContextPanel.module.css */
+
+.contextPanel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: var(--w-context);
+  height: 100dvh;
+  z-index: 40;
+  background: var(--sand-1);
+  border-left: 1px solid var(--gray-5);
+  display: flex;
+  flex-direction: column;
+  transition: width 200ms ease, opacity 200ms ease;
+}
+
+.contextPanelHidden {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  border-left: none;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--gray-5);
+  background: var(--gray-1);
+  flex-shrink: 0;
+}
+
+.tab {
+  flex: 1;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-family: var(--ff-sans);
+  color: var(--gray-9);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.tab:hover {
+  color: var(--gray-12);
+}
+
+.tabActive {
+  color: var(--blue-11);
+  border-bottom-color: var(--blue-9);
+}
+
+/* ── Panes ── */
+.pane {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.paneActive {
+  display: flex;
+}

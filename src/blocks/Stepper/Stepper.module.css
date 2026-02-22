@@ -1,0 +1,76 @@
+/* Stepper.module.css */
+
+.stepper {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Each step takes equal flex space */
+.step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-bottom: var(--space-4);
+}
+
+/* Connector line between steps */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: calc(50% + 13px);
+  right: calc(-50% + 13px);
+  height: 1.5px;
+  background: var(--gray-5);
+}
+
+.step--done:not(:last-child)::after {
+  background: var(--green-7);
+}
+
+/* ── Node (circle) ── */
+.node {
+  width: 21px;
+  height: 21px;
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: var(--fw-bold);
+  font-family: var(--ff-mono);
+  position: relative;
+  z-index: 1;
+  border: 1.5px solid var(--gray-6);
+  background: var(--gray-1);
+  color: var(--gray-8);
+  transition: all var(--duration-normal) ease;
+}
+
+.step--done .node {
+  background: var(--green-9);
+  border-color: var(--green-9);
+  color: white;
+}
+
+.step--active .node {
+  background: var(--blue-9);
+  border-color: var(--blue-9);
+  color: white;
+  box-shadow: 0 0 0 3px var(--blue-4);
+}
+
+/* ── Label ── */
+.label {
+  font-size: 9px;
+  margin-top: var(--space-1);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--gray-8);
+  font-weight: var(--fw-medium);
+}
+
+.step--done .label   { color: var(--green-11); }
+.step--active .label { color: var(--blue-11); font-weight: var(--fw-semibold); }
